@@ -6,6 +6,12 @@ up.
 
 <p align="center"><img src="assets/usage-cat.gif" width="720" alt="The orange tabby walking along the usage line past the flag at the cap"></p>
 
+### See how it works (40 seconds)
+
+<a href="https://github.com/XCyrusssss/usage-cat-claude/blob/main/assets/usage-cat-explainer.mp4"><img src="assets/usage-cat-video-poster.png" width="720" alt="Explainer video: the band above the prompt, the hover card, the poses and the install line. Click to play."></a>
+
+The band above the prompt, the hover numbers and toasts, what each pose means, and the one-line install. Click the picture to play it (it opens GitHub's video player), or [download the MP4](assets/usage-cat-explainer.mp4).
+
 ![Mock-up of the band in each pose, light and dark: the cat on the usage line, the flag at 60%, the reserve box after it](assets/preview.png)
 
 *(The animation and the mock-up of each pose are drawn from the mod's own SVGs; the real band uses your app's colours.)*
