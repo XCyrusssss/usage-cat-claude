@@ -1,0 +1,10 @@
+{
+  "name": "usage-cat",
+  "version": "0.1.0",
+  "description": "A small orange tabby with two swords on its back walks across a band above the prompt as your weekly Claude usage rises.",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "XCyrusssss"
+  },
+  "license": "MIT"
+}

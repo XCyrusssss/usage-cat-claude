@@ -1,0 +1,14 @@
+{
+  "name": "usage-cat-claude",
+  "owner": { "name": "XCyrusssss" },
+  "metadata": {
+    "description": "usage-cat: a small cat above the Claude Code prompt that walks across a band as your weekly usage rises."
+  },
+  "plugins": [
+    {
+      "name": "usage-cat",
+      "source": "./",
+      "description": "A small orange tabby with two swords on its back walks across a band above the prompt as your weekly Claude usage rises."
+    }
+  ]
+}
