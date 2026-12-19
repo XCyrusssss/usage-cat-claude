@@ -5,10 +5,17 @@
 
 import type { Pose } from './logic'
 
-export const CAT_W = 36
-export const CAT_H = 22
-export const FLAG_W = 10
-export const FLAG_H = 16
+/** The drawing's own units. */
+const VIEW_W = 36
+const VIEW_H = 22
+const FLAG_VIEW_W = 10
+const FLAG_VIEW_H = 16
+
+/** Drawn size in CSS pixels: three quarters of the drawing, for a thin band. */
+export const CAT_W = 27
+export const CAT_H = 16.5
+export const FLAG_W = 7
+export const FLAG_H = 11
 
 /** A warm neutral that holds up on light and dark themes alike. */
 const INK = '#9a6a45'
@@ -34,7 +41,7 @@ const style = (css: string) =>
   `</style>`
 
 const svg = (body: string, css: string, opacity: number) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${CAT_W}" height="${CAT_H}" viewBox="0 0 ${CAT_W} ${CAT_H}" fill="${FUR}" stroke="${INK}" stroke-width=".9" stroke-linejoin="round" stroke-linecap="round" opacity="${opacity}">` +
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${CAT_W}" height="${CAT_H}" viewBox="0 0 ${VIEW_W} ${VIEW_H}" fill="${FUR}" stroke="${INK}" stroke-width=".9" stroke-linejoin="round" stroke-linecap="round" opacity="${opacity}">` +
   style(css) +
   body +
   `</svg>`
@@ -167,7 +174,20 @@ function sleep(): { body: string; css: string } {
   return { body, css }
 }
 
+// One string per pose: a redraw hands the surface the same markup, so the
+// animation is not restarted mid-step by a glide or a clock tick.
+const drawn = new Map<string, string>()
+
 export function catSvg(pose: Pose, isStale = false): string {
+  const key = `${pose}:${isStale ? 1 : 0}`
+  const hit = drawn.get(key)
+  if (hit) return hit
+  const made = draw(pose, isStale)
+  drawn.set(key, made)
+  return made
+}
+
+function draw(pose: Pose, isStale: boolean): string {
   const part =
     pose === 'walk' ? gait(false)
     : pose === 'run' ? gait(true)
@@ -178,9 +198,10 @@ export function catSvg(pose: Pose, isStale = false): string {
 }
 
 /** A thin pennant on a hairline pole, swaying a little. */
+let flag: string | undefined
 export function flagSvg(): string {
-  return (
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${FLAG_W}" height="${FLAG_H}" viewBox="0 0 ${FLAG_W} ${FLAG_H}">` +
+  flag ??=
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${FLAG_W}" height="${FLAG_H}" viewBox="0 0 ${FLAG_VIEW_W} ${FLAG_VIEW_H}">` +
     style(
       `.f{transform-origin:0 50%;animation:w 3.2s ${EASE} infinite alternate}` +
         `@keyframes w{to{transform:skewY(-6deg) scaleX(.92)}}`,
@@ -188,7 +209,16 @@ export function flagSvg(): string {
     `<rect x="0.6" y="1" width="1.1" height="15" rx=".55" fill="${INK}"/>` +
     `<path class="k f" d="M1.7 1.4L8.8 3.8L1.7 6.4Z" fill="${FLAG_INK}"/>` +
     `</svg>`
-  )
+  return flag
+}
+
+/** Plain ASCII for terminals whose fonts lack the syllabics below. */
+export const CAT_ASCII: Record<Pose, string> = {
+  walk: '=^.^=',
+  run: '=^o^=',
+  look: '=^.^?',
+  sit: '=^_^=',
+  sleep: '=-.-=',
 }
 
 /** Glyphs for the terminal, where there is no vector drawing. */

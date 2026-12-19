@@ -1,10 +1,46 @@
 {
   "name": "usage-cat",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A small orange tabby with two swords on its back walks across a band above the prompt as your weekly Claude usage rises.",
   "types": "./types/index.d.ts",
   "author": {
     "name": "XCyrusssss"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "userConfig": {
+    "cap": {
+      "type": "number",
+      "title": "Weekly cap (%)",
+      "description": "Where the flag stands. /cat-cap overrides it on this machine.",
+      "default": 60
+    },
+    "toastAt": {
+      "type": "string",
+      "title": "Toast at (%)",
+      "description": "Comma-separated usage levels for a toast, below the cap.",
+      "default": "30,45,55"
+    },
+    "paceMode": {
+      "type": "string",
+      "title": "Pace",
+      "description": "even: the whole week counts. weekdays: only Monday to Friday count.",
+      "options": [
+        "even",
+        "weekdays"
+      ],
+      "default": "even"
+    },
+    "sleepHours": {
+      "type": "number",
+      "title": "Sleep after reset (hours)",
+      "description": "How long the cat sleeps after the weekly reset, until usage passes 1%.",
+      "default": 6
+    },
+    "asciiCat": {
+      "type": "boolean",
+      "title": "Plain-text cat in the terminal",
+      "description": "Use =^.^= for terminals whose font lacks the cat glyphs.",
+      "default": false
+    }
+  }
 }
