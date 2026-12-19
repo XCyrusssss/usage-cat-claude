@@ -4,9 +4,11 @@ A thin band above the Claude Code prompt where a small orange tabby, two swords
 crossed on its back, walks from left to right as your weekly Claude usage goes
 up.
 
+<p align="center"><img src="assets/usage-cat.gif" width="720" alt="The orange tabby walking along the usage line past the flag at the cap"></p>
+
 ![Mock-up of the band in each pose, light and dark: the cat on the usage line, the flag at 60%, the reserve box after it](assets/preview.png)
 
-*(Mock-up drawn from the mod's own SVGs; the real band uses your app's colours.)*
+*(The animation and the mock-up of each pose are drawn from the mod's own SVGs; the real band uses your app's colours.)*
 
 - **Position** = percent of your seven-day limit used (left edge 0%, right edge 100%).
 - **Flag** at your personal cap (60% by default), then a locked **reserve** box.
